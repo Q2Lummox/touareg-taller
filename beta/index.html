@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
-<meta name="app-version" content="4.3.0-beta.1">
+<meta name="app-version" content="4.3.0-beta.2">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js">
@@ -3531,7 +3531,7 @@ body.modotaller .leci b{font-size:18px}body.modotaller .leci p{font-size:16px}
     <p class="sptip" id="spTip"></p>
   </div>
   <div class="spauth"><span>Autor y diseño</span><b>Sergio Ruiz Felices</b></div>
-  <span class="spver">v4.3.0-beta.1</span>
+  <span class="spver">v4.3.0-beta.2</span>
 </div>
 
 <header class="top2" id="top2">
@@ -6912,7 +6912,7 @@ $('#rSunH').onchange=e=>{ R.sunH=e.target.checked; savePrefs(); syncSunHandle();
 syncSunHandle();
 syncRenderUI(); applyScene(); applyQuality(); placeSun();
 resize(); requestAnimationFrame(tick);
-window.APP_VERSION='4.3.0-beta.1';
+window.APP_VERSION='4.3.0-beta.2';
 
 /* =====================================================================
    PWA: Firebase, inicio de sesión, versión, actualizaciones y avisos
@@ -6946,7 +6946,7 @@ async function loginGate(FB){
 }
 
 function pwaInit(){
-  const APP_VERSION='4.3.0-beta.1';
+  const APP_VERSION='4.3.0-beta.2';
   const W=window.__pwa={reg:null, latest:null, wantReload:false, installEvt:null};
   const cmpV=(a,b)=>{ const x=String(a).split('.').map(Number), y=String(b).split('.').map(Number); for(let i=0;i<3;i++){ const d=(x[i]||0)-(y[i]||0); if(d) return d; } return 0; };
   $('#mAboutV').textContent='Versión '+APP_VERSION+' · novedades y actualizaciones';
@@ -14367,6 +14367,11 @@ V3.pages.lecciones={tab:'taller', title:'Lecciones aprendidas', sub:()=>{ const 
     for(const e of LEC_EJ) L.append(vRow({i:'plus', c:V3C.red, t:e.titulo, s:e.texto.slice(0,80)+'…', fn:()=>lecSheet({...e}), cls:'vadd lecej'}));
     w.append(g); }
 }};
+/* la de la bomba de agua la pidió Sergio el 21-12-2026: se apunta sola una vez (si la borras no vuelve) */
+{ const t0=Date.now(); const run=()=>{ if(UI.prefs.lecBomba) return; if(!(S.db && S.v2ok?.lecciones && Date.now()-t0>6000)){ if(Date.now()-t0<120000) setTimeout(run, 2000); return; }
+    UI.prefs.lecBomba=true; savePrefsUI(); const e=LEC_EJ[0]; if((S.v2.lecciones||[]).some(l=>/bomba de agua/i.test(l.titulo||'') && /arranc/i.test(l.titulo||''))) return;
+    S.db.collection('lecciones').add({...e, guias:[], creado:new Date().toISOString()}).then(()=>toast('Lección apuntada: no arrancar sin refrigerante (bomba de agua)')).catch(()=>{ UI.prefs.lecBomba=false; savePrefsUI(); }); };
+  setTimeout(run, 2000); }
 /* ---------- dónde salen ---------- */
 { const _gr=guiaRead; guiaRead=function(pr, at){ _gr(pr, at); try{ const g=document.querySelector('#shBox .gread'); if(!g || g.querySelector('.lecbox')) return;
     const b=lecBox(lecPara([pr.titulo], pr._id), {title:'Antes de empezar, recuerda'}); if(b) g.prepend(b); }catch(e){ console.warn('lecciones', e); } }; }
