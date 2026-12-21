@@ -1,21 +1,21 @@
 {
- "version": "4.2.1",
- "fecha": "2026-11-10",
+ "version": "4.3.0",
+ "fecha": "2026-12-21",
  "notas": [
-  "Visor de fotos propio: pellizcar para ampliar, deslizar para pasar de foto y abajo para cerrar, sin parpadeos",
-  "Ficha de cada pieza con compras, guías, reparaciones y búsqueda en tiendas; aviso si ya la tienes en la compra",
-  "Taller reorganizado: guías, diagnóstico, VCDS, tus herramientas y la ITV juntos",
-  "Gráficas de los registros de VCDS con el anterior superpuesto y el rango bueno",
-  "Preparar el pedido para la tienda (WhatsApp, correo o copiar)",
-  "Mis herramientas: «¿Lo tienes todo?» sabe lo que tienes y propone alternativas",
-  "Grabar el ruido de una avería, antes y después",
-  "Atajos para Siri y accesos directos del icono",
-  "Preparar la ITV con aviso un mes antes",
-  "Hoy más compacto, 3D con la hoja plegada en el móvil, modo garaje en las guías y compra con «Más detalles»",
-  "Reparación en curso: fotos de antes y después visibles, con confirmación al quitarlas",
-  "Revisión de fallos: km hacia atrás, piezas sin comprar al terminar una reparación, Auto-Scan, ITV, copiar, PDF sin conexión y datos incompletos"
+  "Lecciones aprendidas (Taller ▸ Lecciones aprendidas): apunta lo que no debes repetir y sale solo, en rojo y arriba del todo, en la guía, al empezar la reparación y en el paso a paso",
+  "Al terminar una reparación puedes apuntar una lección en el mismo formulario",
+  "Lección de la bomba de agua (no arrancar sin refrigerante) apuntada sola una vez"
  ],
  "historial": [
+  {
+   "version": "4.3.0",
+   "fecha": "2026-12-21",
+   "notas": [
+    "Lecciones aprendidas (Taller ▸ Lecciones aprendidas): apunta lo que no debes repetir y sale solo, en rojo y arriba del todo, en la guía, al empezar la reparación y en el paso a paso",
+    "Al terminar una reparación puedes apuntar una lección en el mismo formulario",
+    "Lección de la bomba de agua (no arrancar sin refrigerante) apuntada sola una vez"
+   ]
+  },
   {
    "version": "4.2.1",
    "fecha": "2026-11-10",

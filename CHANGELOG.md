@@ -1,5 +1,10 @@
 # Novedades
 
+## v4.3.0 · 2026-12-21
+- Lecciones aprendidas (Taller ▸ Lecciones aprendidas): apunta lo que no debes repetir y sale solo, en rojo y arriba del todo, en la guía, al empezar la reparación y en el paso a paso
+- Al terminar una reparación puedes apuntar una lección en el mismo formulario
+- Lección de la bomba de agua (no arrancar sin refrigerante) apuntada sola una vez
+
 ## v4.2.1 · 2026-11-10
 - Visor de fotos propio: pellizcar para ampliar, deslizar para pasar de foto y abajo para cerrar, sin parpadeos
 - Ficha de cada pieza con compras, guías, reparaciones y búsqueda en tiendas; aviso si ya la tienes en la compra
