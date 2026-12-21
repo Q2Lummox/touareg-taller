@@ -1,6 +1,6 @@
 import {start} from './run.mjs';
 const S=process.env.SHOTS||'/tmp/';
-const {b,p,errs}=await start({width:390,height:844});
+const {b,p,errs}=await start({width:390,height:844},{ui:{lecBomba:true}});
 const w=t=>p.waitForTimeout(t);
 await p.evaluate(()=>__v3.tab('taller')); await w(700);
 console.log('fila hub:', await p.evaluate(()=>[...document.querySelectorAll('.vrow b')].some(x=>x.textContent==='Lecciones aprendidas')));
