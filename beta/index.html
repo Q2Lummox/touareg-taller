@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
-<meta name="app-version" content="4.3.0">
+<meta name="app-version" content="4.4.0-beta.1">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js">
@@ -3472,6 +3472,22 @@ body[data-v3leaf="3d"] .v3bar::before{-webkit-backdrop-filter:none!important;bac
 .vconfb b{display:block;font:700 17px var(--v-font,system-ui)}.vconfb p{margin:6px 0 0;color:var(--v-txt2,#aaa);font-size:14px;line-height:1.4}
 .vconfa{display:flex;gap:10px;margin-top:16px}.vconfa .btn2{flex:1;justify-content:center}
 .vconf .vconfa .btn2.vdanger{background:var(--v-red,#ff453a)!important;color:#fff!important;border:0!important;box-shadow:none!important}
+/* vcds explicado (4.4) */
+.vcx{border-bottom:.5px solid var(--v-sep)}.vcx:last-child{border-bottom:0}
+.vcx>summary{display:grid;grid-template-columns:76px 1fr 18px;gap:10px;align-items:center;padding:12px 14px;cursor:pointer;list-style:none}
+.vcx>summary::-webkit-details-marker{display:none}
+.vcx .vccod b{border-left:3px solid var(--c);padding-left:7px}
+.vcxt b{display:block;font:600 15px/1.3 var(--v-font)}.vcxt small{display:block;color:var(--v-txt2);font-size:12.5px;margin-top:2px}
+.vcx .pchev{width:16px;height:16px;color:var(--v-txt2);transition:transform .2s}.vcx[open] .pchev{transform:rotate(180deg)}
+.vcxb{padding:0 14px 14px}.vcorig{margin:0 0 10px;font:12.5px/1.4 ui-monospace,Menlo,monospace;color:var(--v-txt2)}
+.vcxp{margin:0 0 10px}.vcxp h6{margin:0 0 3px;font:600 11.5px var(--v-font);letter-spacing:.04em;text-transform:uppercase;color:var(--v-txt2)}
+.vcxp p{margin:0 0 4px;font-size:14px;line-height:1.45}.vcxp ol{margin:2px 0 0;padding-left:20px;font-size:14px;line-height:1.45}
+.vcxa{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}.vcxa .btn2{display:inline-flex;gap:6px;align-items:center;text-decoration:none}.vcxa svg{width:14px;height:14px}
+.vcgrp .vgh span{display:flex;align-items:center;gap:8px}.vcgrp .vgh span::before{content:'';width:10px;height:10px;border-radius:50%;background:var(--c)}
+.vcten{display:flex;gap:10px;margin:0 0 16px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--v-orange) 12%,transparent);border:1px solid color-mix(in srgb,var(--v-orange) 35%,transparent)}
+.vcten>svg{width:20px;height:20px;flex:none;color:var(--v-orange);margin-top:1px}.vcten b{font-size:15px}.vcten p{margin:4px 0 6px;font-size:14px;line-height:1.45}.vcten ol{margin:0;padding-left:20px;font-size:14px;line-height:1.5}
+.vcall{width:100%;justify-content:center;display:flex;gap:6px;align-items:center}
+body.modotaller .vcxt b{font-size:18px}body.modotaller .vcxp p,body.modotaller .vcxp ol{font-size:16px}
 /* lecciones aprendidas (4.3) */
 .lecbox{margin:0 0 12px;border-radius:14px;background:color-mix(in srgb,var(--v-blue,#0a84ff) 10%,transparent);border:1px solid color-mix(in srgb,var(--v-blue,#0a84ff) 30%,transparent)}
 .lecbox.crit{background:color-mix(in srgb,var(--v-red,#ff453a) 10%,transparent);border-color:color-mix(in srgb,var(--v-red,#ff453a) 38%,transparent)}
@@ -3531,7 +3547,7 @@ body.modotaller .leci b{font-size:18px}body.modotaller .leci p{font-size:16px}
     <p class="sptip" id="spTip"></p>
   </div>
   <div class="spauth"><span>Autor y diseño</span><b>Sergio Ruiz Felices</b></div>
-  <span class="spver">v4.3.0</span>
+  <span class="spver">v4.4.0-beta.1</span>
 </div>
 
 <header class="top2" id="top2">
@@ -6912,7 +6928,7 @@ $('#rSunH').onchange=e=>{ R.sunH=e.target.checked; savePrefs(); syncSunHandle();
 syncSunHandle();
 syncRenderUI(); applyScene(); applyQuality(); placeSun();
 resize(); requestAnimationFrame(tick);
-window.APP_VERSION='4.3.0';
+window.APP_VERSION='4.4.0-beta.1';
 
 /* =====================================================================
    PWA: Firebase, inicio de sesión, versión, actualizaciones y avisos
@@ -6946,7 +6962,7 @@ async function loginGate(FB){
 }
 
 function pwaInit(){
-  const APP_VERSION='4.3.0';
+  const APP_VERSION='4.4.0-beta.1';
   const W=window.__pwa={reg:null, latest:null, wantReload:false, installEvt:null};
   const cmpV=(a,b)=>{ const x=String(a).split('.').map(Number), y=String(b).split('.').map(Number); for(let i=0;i<3;i++){ const d=(x[i]||0)-(y[i]||0); if(d) return d; } return 0; };
   $('#mAboutV').textContent='Versión '+APP_VERSION+' · novedades y actualizaciones';
@@ -13730,7 +13746,7 @@ function vcImport(){
   const show=()=>{ P=vcParse(ta.value); pv.innerHTML=''; if(!P.modulos.length){ if(ta.value.trim()) pv.append(h2('<p class="alr soon">No encuentro módulos («Address 01: …»). ¿Es el texto del Auto-Scan?</p>')); return; }
     const prev=vcScans()[0], df=vcDiff(P, prev);
     pv.append(h2(`<div class="alr ${P.n?'soon':'ok'}">${ic(P.n?'alert':'checkc')}<span>${pl(P.modulos.length,'módulo')} · ${P.n?pl(P.n,'código de avería','códigos de avería'):'sin averías'}${P.fecha?' · '+fmtDate(P.fecha):''}${P.km?' · '+nf.format(P.km)+' km':''}${prev?`<br>Frente al anterior: ${df.nuevos.length} nuevos, ${df.siguen.length} siguen, ${df.fuera.length} ya no salen.`:''}</span></div>`),
-      h2(`<label class="chk"><input type="checkbox" checked class="vcave"><span>Apuntar en Taller ▸ Problemas los códigos nuevos como averías</span></label>`)); };
+      h2(`<label class="chk"><input type="checkbox" checked class="vcave"><span>Apuntar en Taller ▸ Problemas los fallos que hay que mirar (los ecos no)</span></label>`)); };
   ta.oninput=show; fi.onchange=async()=>{ const f=fi.files?.[0]; if(!f) return; ta.value=await f.text(); show(); };
   detailSheet('Importar Auto-Scan de VCDS','', body, [['Importar','upload',async()=>{
     if(!P?.modulos.length){ toast('Elige o pega primero el Auto-Scan','err'); return; } if(!S.db) return toast('Inicia sesión para guardar','err');
@@ -13738,11 +13754,11 @@ function vcImport(){
     const doc={fecha:f, km:P.km, modulos:P.modulos, n:P.n, texto:ta.value.slice(0,400000).replace(/(VIN:\s*\w{11})\w{6}/g,'$1······'), creado:now};
     try{ const r=await S.db.collection('autoscans').add(doc);
       if(body.querySelector('.vcave')?.checked){ let k=0;
-        for(const m of P.modulos) for(const c of m.codigos){ const ya=(S.ave||[]).find(a=>a.estado!=='resuelta' && a.codigo===c.codigo && (a.modulo||'')===m.dir);
+        for(const m of P.modulos) for(const c of m.codigos){ if(['eco','fijo'].includes(vcInfo(m,c).cat)) continue; const ya=(S.ave||[]).find(a=>a.estado!=='resuelta' && a.codigo===c.codigo && (a.modulo||'')===m.dir);
           if(ya){ const {_id,...a}=ya; await S.db.collection('averias').doc(_id).set({...a, notas:[a.notas, `Sigue saliendo en el Auto-Scan del ${fmtDate(f)}.`].filter(Boolean).join('\n')}); continue; }
           const h=vcHint(c.texto+' '+c.estado), es=vcEs(c.estado);
           await S.db.collection('averias').add({codigo:c.codigo, sintoma:c.texto, modulo:m.dir, estado:'abierta', fecha:f, km:P.km??null, origen:'autoscan', autoscan:r.id,
-            notas:[`${vcModN(m)}${c.estado?' · '+c.estado:''}`, es?'En español: '+es+'.':'', h?h[1]:'', h?'Qué mirar: '+h[2]:''].filter(Boolean).join('\n'), creado:now}); k++; }
+            notas:vcNota(m,c), creado:now}); k++; }
         toast(k?`Auto-Scan guardado · ${pl(k,'avería nueva','averías nuevas')} en Problemas`:'Auto-Scan guardado');
       } else toast('Auto-Scan guardado');
       closeSheet(); celebrate(); setTimeout(()=>v3go('vcds_det', {data:{scan:r.id}}), 300);
@@ -13777,6 +13793,219 @@ V3.pages.vcds_det={tab:'taller', title:'Auto-Scan', sub:()=>{ const s=(S.v2.auto
   w.append(vGroup('',[vRow({i:'trash', c:V3C.gray, t:'Borrar este escaneo', s:'Las averías que creó se quedan', fn:async()=>{ if(!confirm('¿Borrar este escaneo?')) return; await S.db.collection('autoscans').doc(s._id).delete(); v3back(); toast('Escaneo borrado'); }})]));
 }};
 for(const k of ['vcds','vcds_det']) delete V3.leaves?.[k];
+
+/* ====================== VCDS EXPLICADO (4.4) ======================
+   Cada código del Auto-Scan con: qué es en español, qué quiere decir ese tipo de fallo, pieza y dónde está,
+   causas probables, cómo comprobarlo y si es un fallo de verdad o un «eco» (tensión baja, otra centralita…).
+   Además mira el escaneo entero: si los módulos guardaron la tensión baja, lo dice arriba.
+   Los escaneos viejos se vuelven a leer de su texto (s.texto) para sacar la tensión y las rpm. */
+const VC_COMP={
+  G28:['Sensor de régimen del motor (cigüeñal)','Sin su señal el motor no arranca o se para.'],
+  G40:['Sensor Hall del árbol de levas','Le dice a la centralita qué cilindro va a inyectar. Si falla, el motor tarda más en arrancar, pero suele arrancar.'],
+  G62:['Sensor de temperatura del refrigerante','La temperatura del motor para la centralita y para el cuadro.'],
+  G70:['Caudalímetro (medidor de masa de aire)','Mide el aire que entra; con él se calcula el gasoil y la EGR.'],
+  G71:['Sensor de presión de sobrealimentación','La presión del turbo.'],
+  G42:['Sensor de temperatura del aire de admisión',''],
+  G79:['Sensor del pedal del acelerador',''], G185:['Sensor 2 del pedal del acelerador',''],
+  G81:['Sensor de temperatura del gasoil',''],
+  G85:['Sensor del ángulo de giro del volante','Está en la columna de dirección, detrás del volante. Lo usan el ESP, la suspensión neumática y los faros de xenón (luz en curva y regulación).'],
+  G238:['Sensor de calidad del aire','Cierra la recirculación del Climatronic cuando detecta humos.'],
+  G397:['Sensor de luz y lluvia','Enciende las luces y el limpiaparabrisas solos.'],
+  G439:['Sensor de posición de la altura trasera del asiento','Un potenciómetro en el motor de altura trasera del asiento; lo usa la memoria del asiento.'],
+  G266:['Sensor de nivel y temperatura del aceite',''],
+  J104:['Centralita del ABS/ESP',''], J136:['Centralita de memoria del asiento y la columna',''], J197:['Centralita de la suspensión neumática',''],
+  J220:['Centralita del motor',''], J248:['Centralita del motor diésel',''], J234:['Centralita del airbag',''],
+  J255:['Centralita del Climatronic',''], J285:['Cuadro de instrumentos',''], J364:['Calefacción auxiliar (Webasto)',''],
+  J393:['Centralita de confort','La central de cierres, alarma, ventanillas y el bus de confort.'],
+  J503:['Radio-navegador (unidad con pantalla)',''], J518:['Centralita de acceso y arranque (Kessy)','Arranque, llave e inmovilizador.'],
+  J519:['Centralita de la red de a bordo','Controla las luces y gran parte de la electricidad.'], J521:['Memoria del asiento del acompañante',''],
+  J533:['Gateway (interfaz de diagnosis de los buses)','Une los buses CAN del coche y vigila la batería.'], J543:['Memoria del asiento y retrovisores del conductor',''],
+  J345:['Centralita del enganche de remolque',''], R36:['Teléfono (emisor-receptor)',''],
+  M1:['Lámpara de posición izquierda',''], M3:['Lámpara de posición derecha',''], M29:['Luz de cruce izquierda (xenón)',''], M31:['Luz de cruce derecha (xenón)',''],
+  M30:['Luz de carretera izquierda',''], M32:['Luz de carretera derecha',''],
+  N18:['Válvula de la EGR',''], N75:['Electroválvula de la presión del turbo',''], N239:['Válvula de la trampilla de admisión',''],
+  N240:['Inyector-bomba del cilindro 1',''], N241:['Inyector-bomba del cilindro 2',''], N242:['Inyector-bomba del cilindro 3',''], N243:['Inyector-bomba del cilindro 4',''], N244:['Inyector-bomba del cilindro 5',''],
+  N95:['Detonador del airbag del conductor','Con «resistencia demasiado alta» casi siempre es el muelle de contacto (cinta) del volante o su conector.'],
+};
+/* tipo de fallo (el texto de la segunda línea) → qué suele querer decir */
+const VC_TIPO=[
+  [/no or incorrect basic setting|adaptation/i,'Falta hacer el ajuste básico o la adaptación con VCDS. Pasa al cambiar la pieza o al quitar la batería: no es una avería, es un ajuste pendiente.'],
+  [/check dtc memory|please check dtc/i,'Solo avisa de que otra centralita tiene fallos guardados. No es una avería: mira la otra.'],
+  [/no signal\/communication|no communication|missing message/i,'Esta centralita no ha podido hablar con otra por el bus. Si sale en muchas a la vez es casi siempre tensión baja o batería desconectada. Si sale fijo en la misma, esa centralita no contesta: no tiene corriente, está desconectada o no está montada.'],
+  [/open or short to ground|short to ground/i,'Cable cortado, conector suelto o un cable tocando masa. Lo normal es que sea la instalación o el conector, menos veces la pieza.'],
+  [/open or short to plus|short to plus|short to b\+/i,'Circuito abierto o un cable tocando positivo. En una lámpara suele ser la bombilla fundida o su conector; en un sensor, el cable o el sensor.'],
+  [/open circuit/i,'Circuito abierto: no hay paso de corriente. Cable cortado, conector suelto o la pieza rota por dentro.'],
+  [/implausible signal/i,'La señal llega, pero con un valor que no cuadra con lo demás. Puede ser la pieza, un mal contacto o un momento de tensión baja.'],
+  [/lower limit exceeded|signal too low/i,'El valor estuvo por debajo de lo normal (muchas veces, la tensión de la batería).'],
+  [/upper limit exceeded|signal too high/i,'El valor estuvo por encima de lo normal.'],
+  [/no signal/i,'No llega ninguna señal de la pieza: la pieza, su cable o su conector.'],
+  [/defective/i,'La centralita da ese circuito por averiado. En el bus de confort suele ser tensión baja o un módulo que se durmió.'],
+  [/resistance too (high|large)/i,'Resistencia demasiado alta: mal contacto, conector o cable.'],
+  [/coding|incorrectly coded/i,'La codificación de la centralita no es correcta.'],
+];
+/* códigos concretos: t=título, q=qué es, c=causas, m=cómo comprobarlo, k=eco|tension|real, g=gravedad 1-3, gu=guía */
+const VC_COD={
+  '18062':{t:'Mira los fallos del cuadro de instrumentos', q:'El motor avisa de que el cuadro (17) tiene fallos guardados.', k:'eco', g:1, m:'Mira el módulo 17 en este mismo escaneo.'},
+  '18043':{t:'Bus del motor: falta el mensaje del Climatronic', q:'El motor no recibió el mensaje del aire acondicionado por el bus CAN.', k:'eco', g:1, c:['Tensión baja o batería desconectada','El Climatronic (08) tiene fallos de comunicación'], m:'Si el Climatronic funciona, bórralo.'},
+  '18056':{t:'Bus de datos del motor averiado', q:'Problema en el bus CAN de tracción.', k:'real', g:2, c:['Tensión baja','Conector de una centralita del bus de tracción','Cable del bus dañado']},
+  '18057':{t:'Bus del motor: falta el mensaje del ABS', k:'eco', g:1}, '18058':{t:'Bus del motor: falta el mensaje del cuadro', k:'eco', g:1},
+  '19463':{t:'Sensor del árbol de levas (G40): sin señal', q:'La centralita del motor no recibió la señal del sensor del árbol de levas.', k:'real', g:2,
+    c:['Arrancar con la batería baja (la señal se pierde al caer la tensión)','Conector del G40 suelto, sucio o con un pin abierto','Cable dañado entre el G40 y la centralita','El sensor G40'],
+    m:'Motor (01), valores medidos: mira la sincronización árbol de levas/cigüeñal arrancando. Si el coche arranca bien y no vuelve a salir tras borrar, no hagas nada.'},
+  '16705':{t:'Sensor de régimen del motor (G28): señal no plausible', k:'real', g:3, c:['Conector o cable del G28','Sensor G28','Suciedad o holgura en la rueda de impulsos'], m:'Si el coche se para o no arranca, empieza por aquí.'},
+  '17978':{t:'Arranque bloqueado por el inmovilizador', k:'real', g:3, c:['La llave no está adaptada','Pila de la llave','Tensión baja al arrancar'], m:'Acceso y arranque (05): mira los fallos de la llave.'},
+  '17963':{t:'Sobrealimentación: presión por encima de lo pedido', k:'real', g:2, c:['Electroválvula N75','Geometría variable del turbo agarrotada','Tubo de vacío'], m:'Motor (01): presión pedida y real a plena carga.'},
+  '17964':{t:'Sobrealimentación: presión por debajo de lo pedido', k:'real', g:2, c:['Manguito del intercooler suelto o roto','Fuga de vacío o N75','Geometría variable del turbo','Caudalímetro'], m:'Motor (01): presión pedida y real a plena carga en 3.ª o 4.ª.'},
+  '16618':{t:'Sobrepresión del turbo', k:'real', g:2, c:['Geometría variable agarrotada','N75']},
+  '16683':{t:'Falta presión de turbo', k:'real', g:2, c:['Manguito del intercooler','Fuga de vacío','Turbo']},
+  '16486':{t:'Caudalímetro: señal demasiado baja', k:'real', g:2, c:['Caudalímetro','Fuga de aire después del caudalímetro','Conector']},
+  '16487':{t:'Caudalímetro: señal demasiado alta', k:'real', g:2, c:['Caudalímetro','Conector']},
+  '16785':{t:'EGR: caudal insuficiente', k:'real', g:2, c:['Válvula EGR sucia o agarrotada','Tubo de vacío','Caudalímetro']},
+  '01314':{t:'Mira los fallos de la centralita del motor', q:'El ABS avisa de que el motor tiene fallos guardados.', k:'eco', g:1, m:'Mira el módulo 01.'},
+  '00778':{t:'Sensor del ángulo de giro (G85)', q:'El sensor que mide cuánto giras el volante.', k:'real', g:2,
+    c:['Ha perdido el ajuste básico (tras quitar la batería o una alineación)','Tensión baja','Sensor G85 o su conector en la columna'],
+    m:'Con «No or Incorrect Basic Setting»: ajuste básico del G85 con VCDS en el ABS (03), con el volante recto y las ruedas rectas. Comprueba en el wiki de Ross-Tech el login y el grupo de tu módulo (MK25) antes de hacerlo.'},
+  '01049':{t:'Alimentación del borne 50 (arranque)', q:'El cable de la orden de arranque.', k:'tension', g:1, c:['Batería baja o desconectada mientras se intentaba arrancar']},
+  '00668':{t:'Alimentación del borne 30 (positivo de batería)', q:'La tensión que llega directa de la batería.', k:'tension', g:1, c:['Batería baja o desconectada','Borne flojo o sulfatado']},
+  '00087':{t:'Borne 30 de los consumidores del arranque', k:'tension', g:1, c:['Batería baja o desconectada']},
+  '00576':{t:'Borne 15 (contacto): señal no plausible', k:'tension', g:1, c:['Batería baja o desconectada','Contacto puesto y quitado mientras se trabajaba']},
+  '00532':{t:'Tensión de alimentación', k:'tension', g:1, c:['Batería baja','Alternador que no carga bien']},
+  '01408':{t:'Desconexión por tensión baja', q:'La centralita se apagó porque la tensión era demasiado baja.', k:'tension', g:1},
+  '00907':{t:'Intervención de la gestión de carga', q:'La red de a bordo apagó consumidores para ahorrar batería.', k:'tension', g:1, c:['Batería baja','Mucho tiempo con el contacto puesto sin el motor en marcha']},
+  '00171':{t:'Llave 1 no adaptada', q:'El Kessy no reconoció bien la llave 1 en algún momento.', k:'real', g:1, c:['Tensión baja al arrancar','Pila de la llave baja'], m:'Si la llave abre y arranca bien, bórralo y vigila.'},
+  '00955':{t:'Llave 1: por debajo del límite', q:'Casi siempre es la pila de la llave baja.', k:'real', g:1, c:['Pila de la llave (CR2032 en la mayoría; mira la tuya al abrirla)'], m:'Cambia la pila de la llave 1.'},
+  '01299':{t:'Gateway (J533): falta ajuste o adaptación', k:'tension', g:1, c:['Batería desconectada','Tensión baja'], m:'Bórralo; si vuelve, mira la lista de equipamiento instalado del gateway (19).'},
+  '02328':{t:'Sensor de altura trasera del asiento (G439): circuito abierto', k:'real', g:1, c:['Conector debajo del asiento suelto','Cable roto por el movimiento del asiento','El potenciómetro del motor de altura trasera'], m:'Solo afecta a la memoria de esa parte del asiento. Mira primero los conectores debajo del asiento del acompañante.'},
+  '01336':{t:'Bus de datos de confort', q:'El bus CAN que une confort, puertas, asientos, clima…', k:'eco', g:1, c:['Tensión baja o batería desconectada','Un módulo del bus de confort que se durmió o se desconectó','Si sale fijo y nunca se borra: cable del bus o una puerta con el mazo roto']},
+  '01330':{t:'Sin comunicación con la centralita de confort (J393)', k:'eco', g:1},
+  '00455':{t:'Sin comunicación con el Kessy (J518)', k:'eco', g:1},
+  '01320':{t:'Sin comunicación con el Climatronic (J255)', k:'eco', g:1},
+  '01316':{t:'Sin comunicación con el ABS', k:'eco', g:1}, '01312':{t:'Bus de tracción', k:'eco', g:1},
+  '01207':{t:'Sin comunicación con la calefacción auxiliar (J364)', k:'eco', g:1},
+  '01964':{t:'Sin comunicación con la memoria del asiento y la columna (J136)', k:'eco', g:1},
+  '01335':{t:'Sin comunicación con la memoria del asiento del conductor (J543)', k:'eco', g:1},
+  '00464':{t:'Sin comunicación con el radio-navegador (J503)', k:'eco', g:1},
+  '01304':{t:'Sin comunicación con la radio', k:'eco', g:1},
+  '01303':{t:'Sin comunicación con el teléfono (R36)', k:'eco', g:1},
+  '01592':{t:'Sensor de calidad del aire (G238): circuito abierto o a positivo', k:'real', g:1, c:['Conector del G238 suelto o con agua','Cable dañado','El sensor G238'], m:'Climatronic (08), valores medidos del G238. Mira primero el conector.', gu:/calidad del aire/i},
+  '00967':{t:'Intermitentes izquierdos averiados', k:'real', g:2, c:['Bombilla fundida','Portalámparas o conector','Tensión baja (si sale con muchos más)'], m:'Pon los intermitentes y da una vuelta al coche.', gu:/intermitente|faro/i},
+  '00968':{t:'Intermitentes derechos averiados', k:'real', g:2, c:['Bombilla fundida','Portalámparas o conector','Tensión baja (si sale con muchos más)'], m:'Pon los intermitentes y da una vuelta al coche.', gu:/intermitente|faro/i},
+  '01498':{t:'Luz de posición derecha (M3)', k:'real', g:1, c:['Bombilla fundida','Conector del faro derecho'], gu:/faro/i},
+  '00979':{t:'Luz de cruce derecha (M31, xenón)', k:'real', g:2, c:['Bombilla de xenón al final de su vida (parpadea o se apaga)','Balasto o su conector','Conector del faro derecho'], m:'Enciende el cruce un rato: si se apaga sola o cambia de color, es la bombilla o el balasto.', gu:/faro/i},
+  '01499':{t:'Luz de carretera derecha (M32)', k:'real', g:1, c:['Bombilla','Conector del faro derecho'], gu:/faro/i},
+  '01520':{t:'Sensor de luz y lluvia (G397): señal no plausible', k:'real', g:1, c:['Tensión baja','Sensor mal pegado al parabrisas','Sensor G397'], gu:/luz y lluvia/i},
+  '00664':{t:'Calefacción auxiliar: nivel de combustible bajo', q:'La calefacción auxiliar no funciona con el depósito en reserva, para no dejarte sin gasoil.', k:'eco', g:1, m:'No es una avería: llena el depósito y bórralo.'},
+  '01126':{t:'Calefacción auxiliar: señal de régimen no plausible', k:'tension', g:1, c:['Tensión baja al arrancar','Le falta el mensaje del motor por el bus']},
+  '00492':{t:'Faro: ángulo de la carrocería no plausible (desde la suspensión)', q:'El faro recibe de la suspensión neumática una inclinación que no cuadra.', k:'eco', g:1, c:['La suspensión (34) tiene fallos, por ejemplo del G85','Tensión baja'], m:'Arregla primero la suspensión (34) y el G85; luego bórralo.'},
+  '00588':{t:'Detonador del airbag del conductor (N95)', k:'real', g:3, c:['Muelle de contacto (cinta) del volante','Conector del airbag'], m:'Con el testigo del airbag encendido, el airbag puede no saltar. Llévalo a revisar.'},
+  '01044':{t:'Centralita mal codificada', k:'real', g:1, m:'Revisa la codificación con VCDS.'},
+};
+const VC_TENSION=new Set(Object.entries(VC_COD).filter(([,v])=>v.k==='tension').map(([k])=>k));
+const vcComp=t=>{ const m=String(t||'').match(/\(([A-Z]\d{1,3})\)/); return m?m[1]:null; };
+function vcDonde(code){ if(!code) return '';
+  const s=(typeof SENSORES!=='undefined'?SENSORES:[]).find(x=>x[0]===code); if(s) return s[2];
+  const g=(S.procs||[]).find(p=>/unidades de control|centralitas/i.test(p.titulo||'')); if(!g) return '';
+  for(const p of (g.pasos||[])){ const m=String(p.texto||'').match(/^([A-Z]\d{2,3})\s*·\s*([^:]+):\s*(.*)$/); if(m && m[1]===code) return m[3]; } return ''; }
+function vcInfo(m, c){
+  const st=String(c.estado||''), all=c.texto+' '+st, d=VC_COD[String(c.codigo).split(/\s/)[0]]||{}, cp=vcComp(c.texto), comp=cp?VC_COMP[cp]:null, h=vcHint(all);
+  const tipo=VC_TIPO.find(([re])=>re.test(st))?.[1]||'';
+  const inter=/intermittent|sporadic/i.test(st), com=/no signal\/communication|no communication|missing message|check dtc memory/i.test(all);
+  let cat;
+  if(/no or incorrect basic setting|adaptation/i.test(st) && d.k!=='tension') cat='ajuste';
+  else if(d.k==='tension') cat='eco';
+  else if(com || d.k==='eco') cat=(!inter && /no signal\/communication/i.test(st) && /\([JR]\d+\)|radio|telephone/i.test(c.texto))?'fijo':'eco';
+  else cat=inter?'vigilar':'mirar';
+  const gu=vcGuia(d.gu||h?.[3]);
+  return {tit:d.t||(comp?comp[0]:'')||c.texto, que:d.q||(comp?.[1])||(h?.[1]||''), comp:cp, compN:comp?.[0]||'', compQ:comp?.[1]||'', tipo, causas:d.c||[], mira:d.m||(h?.[2]||''), cat, inter, g:d.g||(cat==='mirar'?2:1), guia:gu, donde:vcDonde(cp)};
+}
+/* el escaneo entero: ¿tensión baja? */
+function vcCtx(mods){
+  let vP=null, vA=null, ten=0, com=0, n=0;
+  for(const m of mods) for(const c of m.codigos){ n++;
+    if(c.v!=null){ if(c.rpm>0 && c.rpm<500) vA=vA==null?c.v:Math.min(vA,c.v); else if(!c.rpm) vP=vP==null?c.v:Math.min(vP,c.v); }
+    if(VC_TENSION.has(String(c.codigo))) ten++; if(/no signal\/communication|missing message/i.test(c.estado||'')) com++; }
+  const low=(vP!=null && vP<12.3) || (vA!=null && vA<9.6) || ten>=2 || com>=6;
+  return {vP, vA, ten, com, n, low};
+}
+const VC_GRP=[
+  ['ajuste','Ajustes pendientes con VCDS','No es una avería: hay que hacer el ajuste básico o la adaptación.',V3C.orange,'wrench'],
+  ['mirar','Hay que mirarlo','Fallos presentes (no intermitentes) de una pieza o su cable.',V3C.red,'alert'],
+  ['fijo','Centralitas que no contestan','Salen fijos. O esa centralita no tiene corriente (mira su fusible) o no está montada: si no la llevas (por ejemplo, una radio que no es la original o sin teléfono), se quita de la codificación del gateway (19) y dejan de salir.',V3C.purple,'link'],
+  ['vigilar','Intermitentes: bórralos y vigila si vuelven','Pasaron en algún momento, pero ahora no están presentes.',V3C.yellow,'eye'],
+  ['eco','Ecos: se van al borrar','Son la consecuencia de otra cosa: tensión baja, batería desconectada u otra centralita con fallos.',V3C.gray,'checkc'],
+];
+function vcClaudeTxt(s, items){
+  const head=`Mi coche: VW Touareg 7L 2.5 R5 TDI (motor BAC), cambio manual, 4Motion, año 2004, suspensión neumática y xenón. Auto-Scan de VCDS del ${fmtDate(s.fecha)}${s.km?' a '+nf.format(s.km)+' km':''}.`;
+  const L=items.map(({m,c})=>`- ${m.dir} ${VC_MOD[m.dir]||m.nombre}: ${c.codigo} - ${c.texto}${c.estado?' / '+c.estado:''}${c.v!=null?` (guardado a ${String(c.v).replace('.',',')} V${c.rpm!=null?', '+c.rpm+' rpm':''})`:''}`);
+  return head+'\n'+L.join('\n')+'\n\n'+(items.length>1?'¿Qué significan estos fallos, cuáles son reales y cuáles ecos, qué piezas pueden ser y cómo los compruebo?':'¿Qué significa este fallo, qué pieza puede ser y cómo lo compruebo?');
+}
+/* lectura: guardar también la tensión y las rpm de cada código (freeze frame) */
+{ const _p=vcParse; vcParse=function(txt){ const out=_p(txt); try{
+    const L=String(txt||'').replace(/\r/g,'').split('\n'); let mi=-1, ci=-1, cur=null;
+    for(const raw of L){
+      if(/^Address\s+[0-9A-F]{2}:/i.test(raw)){ mi++; ci=-1; cur=out.modulos[mi]; continue; }
+      if(!cur) continue;
+      const cm=raw.match(/^\s*((?:\d{5,6}|[PBCU][0-9A-F]{4}(?:\s+[0-9A-F]{2})?)(?:\s+\[\d+\])?)\s+-\s+\S/);
+      if(cm){ const cod=cm[1].replace(/\s+\[\d+\]/,'').trim(); const k=cur.codigos.findIndex((x,i)=>i>ci && x.codigo===cod); if(k>=0){ ci=k; continue; } }
+      const c=cur.codigos[ci]; if(!c) continue;
+      const v=raw.match(/^\s*Voltage:\s*([\d.]+)\s*V/i); if(v){ const x=Number(v[1]); if(isFinite(x)) c.v=c.v==null?x:Math.min(c.v,x); continue; }
+      const r=raw.match(/^\s*RPM:\s*(\d+)/i); if(r && c.rpm==null) c.rpm=Number(r[1]);
+    } }catch(e){ console.warn('vcParse ff', e); } return out; }; }
+/* módulos de un escaneo guardado, releídos del texto si se puede (para tener tensión y rpm) */
+function vcMods(s){ if(s.texto){ try{ const P=vcParse(s.texto); const n=P.modulos.reduce((a,m)=>a+m.codigos.length,0); if(P.modulos.length && n===(s.modulos||[]).reduce((a,m)=>a+m.codigos.length,0)) return P.modulos; }catch{} } return s.modulos||[]; }
+function vcRow(m, c, I, isNew, s){
+  const col=(VC_GRP.find(g=>g[0]===I.cat)||VC_GRP[4])[3];
+  const r=h2(`<details class="vcx" style="--c:${col}"><summary><span class="vccod"><b>${esc(c.codigo)}</b>${isNew?'<em>Nuevo</em>':''}</span><span class="vcxt"><b>${esc(I.tit)}</b><small>${esc(m.dir+' · '+(VC_MOD[m.dir]||m.nombre))}${I.inter?' · intermitente':''}</small></span>${ic('chevD','pchev')}</summary><div class="vcxb"></div></details>`);
+  const b=r.querySelector('.vcxb'); const es=vcEs(c.estado);
+  const P=(lab, html)=>b.append(h2(`<div class="vcxp"><h6>${esc(lab)}</h6>${html}</div>`));
+  b.append(h2(`<p class="vcorig">${esc(c.texto)}${c.estado?'<br>'+esc(c.estado):''}</p>`));
+  if(I.que) P('Qué es', `<p>${esc(I.que)}</p>`);
+  if(I.comp && I.compN && I.que!==I.compQ) P(`La pieza (${I.comp})`, `<p><b>${esc(I.compN)}</b>${I.compQ?'. '+esc(I.compQ):''}</p>`);
+  if(I.donde) P('Dónde está', `<p>${esc(I.donde)}</p>`);
+  if(I.tipo || es) P('El tipo de fallo', `${es?`<p><b>${esc(es[0].toUpperCase()+es.slice(1))}.</b></p>`:''}${I.tipo?`<p>${esc(I.tipo)}</p>`:''}`);
+  if(c.v!=null) P('Cuándo se guardó', `<p>Con ${String(c.v).replace('.',',')} V${c.rpm!=null?(c.rpm>0&&c.rpm<500?` arrancando (${c.rpm} rpm)`:c.rpm===0?' y el motor parado':` a ${c.rpm} rpm`):''}.${c.v<11.8&&!(c.rpm>500)?' <b>Tensión baja:</b> puede ser solo por eso.':''}</p>`);
+  if(I.causas.length) P('Causas probables, de más a menos típica', `<ol>${I.causas.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`);
+  if(I.mira) P('Cómo comprobarlo', `<p>${esc(I.mira)}</p>`);
+  const A=h2('<div class="vcxa"></div>');
+  if(I.guia){ const g=h2(`<button type="button" class="btn2 sm">${ic('book')}${esc(I.guia.titulo.slice(0,40))}</button>`); g.onclick=()=>guiaRead(I.guia); A.append(g); }
+  const q=h2(`<button type="button" class="btn2 sm ghost">${ic('copy')}Preguntar a Claude</button>`); q.onclick=()=>{ uiSfx('tap'); copyTxt(vcClaudeTxt(s,[{m,c}]), 'Copiado: pégalo en el chat con Claude'); }; A.append(q);
+  const w=h2(`<a class="btn2 sm ghost" target="_blank" rel="noopener" href="https://wiki.ross-tech.com/wiki/index.php?search=${encodeURIComponent(String(c.codigo).split(/\s/)[0])}">${ic('share')}Ross-Tech</a>`); A.append(w);
+  b.append(A);
+  r.addEventListener('toggle', ()=>{ if(r.open) uiSfx('tap'); });
+  return r;
+}
+V3.pages.vcds_det.render=function(w, e){
+  const id=e?.data?.scan, all=vcScans(), s=all.find(x=>x._id===id); if(!s){ w.append(h2('<p class="muted2">No encuentro este escaneo.</p>')); return; }
+  const prev=all[all.indexOf(s)+1], df=prev?vcDiff(s,prev):null, nuevos=new Set(df?.nuevos||[]);
+  const mods=vcMods(s), X=vcCtx(mods), items=[];
+  for(const m of mods) for(const c of m.codigos) items.push({m, c, I:vcInfo(m,c)});
+  const real=items.filter(x=>['mirar','ajuste'].includes(x.I.cat)).length;
+  w.append(h2(`<div class="vtots">${[[s.n,'Códigos',s.n?V3C.red:V3C.green],[real,'Para mirar o ajustar',real?V3C.orange:V3C.green],[items.filter(x=>x.I.cat==='eco').length,'Ecos',V3C.gray],[mods.length,'Módulos leídos',V3C.blue]].map(([v,l,col])=>`<div style="--c:${col}"><b>${v}</b><span>${l}</span></div>`).join('')}</div>`));
+  if(df) w.append(h2(`<p class="vfoot" style="margin:-6px 4px 16px">Frente al ${fmtDate(prev.fecha)}: <b>${df.nuevos.length}</b> nuevos · <b>${df.siguen.length}</b> siguen · <b>${df.fuera.length}</b> ya no salen.</p>`));
+  if(items.length && X.low){ const v=[X.vP!=null?`parado ${String(X.vP).replace('.',',')} V`:'', X.vA!=null?`arrancando ${String(X.vA).replace('.',',')} V`:''].filter(Boolean).join(' · ');
+    w.append(h2(`<div class="vcten">${ic('zap')}<div><b>Tensión baja: muchos de estos fallos son eco</b><p>${v?`Los módulos guardaron la tensión a ${v} (cargada, parada, la batería da 12,6–12,7 V; arrancando no debería bajar de unos 9,6 V). `:''}${X.com?`Hay ${pl(X.com,'fallo')} de comunicación${X.ten?` y ${X.ten} de alimentación`:''}: es lo que pasa con la batería baja o desconectada.`:''}</p><ol><li>Carga la batería (o compruébala si ya estaba cargada).</li><li>Haz los ajustes pendientes.</li><li>Borra los fallos de todos los módulos.</li><li>Da una vuelta y haz otro Auto-Scan: aquí verás cuáles «ya no salen».</li></ol></div></div>`)); }
+  { const E=items.filter(x=>['eco','fijo'].includes(x.I.cat)), keys=new Set(E.map(x=>x.m.dir+':'+x.c.codigo));
+    const A=(S.ave||[]).filter(a=>a.origen==='autoscan' && a.autoscan===s._id && a.estado!=='resuelta' && keys.has((a.modulo||'')+':'+a.codigo));
+    if(A.length) w.append(vGroup('',[vRow({i:'checkc', c:V3C.green, t:`Quitar de Problemas ${pl(A.length,'eco','ecos')}`, s:'Se apuntaron como averías al importar este escaneo; no son averías de verdad', fn:async()=>{
+      if(!(await askConfirm({titulo:`¿Quitar ${pl(A.length,'avería','averías')} de Problemas?`, texto:'Son ecos de este escaneo (tensión baja, comunicación entre centralitas…). El escaneo no se toca y aquí siguen explicados.', si:'Quitar', peligro:true}))) return;
+      let k=0; for(const a of A){ try{ await S.db.collection('averias').doc(a._id).delete(); k++; }catch{} } toast(`${pl(k,'avería quitada','averías quitadas')} de Problemas`); }})])); }
+  if(items.length){ const b=h2(`<section class="vgrp"><button type="button" class="btn2 ghost vcall">${ic('copy')}Copiar todo para preguntar a Claude</button></section>`); b.querySelector('button').onclick=()=>{ uiSfx('tap'); copyTxt(vcClaudeTxt(s, items), 'Copiado: pégalo en el chat con Claude'); }; w.append(b); }
+  for(const [k,tit,foot,col] of VC_GRP){ const X2=items.filter(x=>x.I.cat===k); if(!X2.length) continue;
+    X2.sort((a,b)=>b.I.g-a.I.g || a.m.dir.localeCompare(b.m.dir));
+    const g=vGroup(`${tit} · ${X2.length}`, [], {foot, cls:'vcgrp'}), L=g.querySelector('.vlist'); g.style.setProperty('--c', col);
+    for(const {m,c,I} of X2) L.append(vcRow(m, c, I, nuevos.has(vcKey(m.dir,c)), s));
+    w.append(g); }
+  if(df?.fuera.length){ const g=vGroup('Ya no salen', []), L=g.querySelector('.vlist');
+    for(const {m,c} of df.fuera){ const a=(S.ave||[]).find(x=>x.estado!=='resuelta' && x.codigo===c.codigo && (x.modulo||'')===m.dir); const I=vcInfo(m,c);
+      L.append(vRow({i:'checkc', c:V3C.green, t:`${c.codigo} · ${I.tit}`, s:vcModN(m)+(a?' · avería abierta: toca para cerrarla':''), fn:a?async()=>{ if(!(await askConfirm({titulo:`¿Dar por resuelta la avería ${c.codigo}?`, texto:I.tit, si:'Resuelta'}))) return; const {_id,...x}=a; await S.db.collection('averias').doc(_id).set({...x, estado:'resuelta', notas:[x.notas, `Ya no sale en el Auto-Scan del ${fmtDate(s.fecha)}.`].filter(Boolean).join('\n')}); toast('Avería cerrada'); }:null})); }
+    w.append(g); }
+  const ok=mods.filter(m=>!m.codigos.length);
+  if(ok.length) w.append(vGroup('Sin averías', [h2(`<p class="vcok">${ok.map(m=>esc(vcModN(m))).join(' · ')}</p>`)]));
+  w.append(vGroup('',[vRow({i:'trash', c:V3C.gray, t:'Borrar este escaneo', s:'Las averías que creó se quedan', fn:async()=>{ if(!(await askConfirm({titulo:'¿Borrar este escaneo?', texto:fmtDate(s.fecha), si:'Borrar', peligro:true}))) return; await S.db.collection('autoscans').doc(s._id).delete(); v3back(); toast('Escaneo borrado'); }})]));
+};
+/* nota de la avería que se crea al importar */
+function vcNota(m, c){ const I=vcInfo(m,c), es=vcEs(c.estado);
+  return [`${vcModN(m)} · ${c.codigo} - ${c.texto}${c.estado?' · '+c.estado:''}`, I.tit!==c.texto?I.tit+'.':'', I.que, es?'Tipo de fallo: '+es+'.':'', I.causas.length?'Causas probables: '+I.causas.join('; ')+'.':'', I.mira?'Cómo comprobarlo: '+I.mira:'', c.v!=null?`Se guardó con ${String(c.v).replace('.',',')} V${c.rpm!=null?' y '+c.rpm+' rpm':''}.`:'', I.cat==='eco'?'Probablemente es un eco (tensión baja u otra centralita): bórralo y mira si vuelve.':''].filter(Boolean).join('\n'); }
 
 /* ====================== GUÍAS POR HACER (4.1) ======================
    El «manual completo» del Touareg se va construyendo con las páginas de ElsaWin y ETKA que imprime Sergio.
