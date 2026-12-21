@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
-<meta name="app-version" content="4.2.1">
+<meta name="app-version" content="4.3.0-beta.1">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js">
@@ -3472,6 +3472,23 @@ body[data-v3leaf="3d"] .v3bar::before{-webkit-backdrop-filter:none!important;bac
 .vconfb b{display:block;font:700 17px var(--v-font,system-ui)}.vconfb p{margin:6px 0 0;color:var(--v-txt2,#aaa);font-size:14px;line-height:1.4}
 .vconfa{display:flex;gap:10px;margin-top:16px}.vconfa .btn2{flex:1;justify-content:center}
 .vconf .vconfa .btn2.vdanger{background:var(--v-red,#ff453a)!important;color:#fff!important;border:0!important;box-shadow:none!important}
+/* lecciones aprendidas (4.3) */
+.lecbox{margin:0 0 12px;border-radius:14px;background:color-mix(in srgb,var(--v-blue,#0a84ff) 10%,transparent);border:1px solid color-mix(in srgb,var(--v-blue,#0a84ff) 30%,transparent)}
+.lecbox.crit{background:color-mix(in srgb,var(--v-red,#ff453a) 10%,transparent);border-color:color-mix(in srgb,var(--v-red,#ff453a) 38%,transparent)}
+.lecbox>summary{display:flex;align-items:center;gap:8px;padding:11px 13px;cursor:pointer;list-style:none;font-size:14.5px}
+.lecbox>summary::-webkit-details-marker{display:none}
+.lecbox>summary svg{width:19px;height:19px;flex:none;color:var(--v-blue,#0a84ff)}.lecbox.crit>summary svg{color:var(--v-red,#ff453a)}
+.lecbox>summary b{flex:1}.lecbox>summary em{font-style:normal;font-size:12px;font-weight:600;padding:1px 8px;border-radius:9px;background:color-mix(in srgb,currentColor 12%,transparent)}
+.lecbox>summary .pchev{width:16px;height:16px;color:var(--v-txt2,var(--txt-2));transition:transform .2s}.lecbox[open]>summary .pchev{transform:rotate(180deg)}
+.lecl{display:grid;gap:8px;padding:0 12px 12px}
+.leci{display:flex;gap:10px;align-items:flex-start;padding:10px 11px;border-radius:11px;background:var(--v-cell,var(--bg-2));border-left:3px solid var(--c)}
+.leci>svg{width:18px;height:18px;flex:none;margin-top:1px;color:var(--c)}
+.leci b{display:block;font-size:14.5px;line-height:1.3}.leci p{margin:4px 0 0;font-size:13.5px;line-height:1.4;color:var(--v-txt2,var(--txt-2))}
+.lecadd{justify-self:start}.lecnote{margin-top:10px;width:100%;justify-content:center}
+.lecintro{display:flex;gap:10px;align-items:flex-start;margin:4px 2px 12px;font-size:14px;line-height:1.4;color:var(--v-txt2,var(--txt-2))}.lecintro svg{width:20px;height:20px;flex:none;color:var(--v-yellow,#ffd60a)}
+.lecnew{width:100%;justify-content:center}.leccalm{color:var(--v-yellow,#ffd60a)}.lecfin{margin-top:12px}.lecfin .wzlab svg{width:15px;height:15px;vertical-align:-2px;margin-right:4px}
+.lecf .lcimp{margin-top:2px}.lecf small.muted2{display:block;margin:4px 2px 0;font-size:12.5px}.lecf .lcwhere .alr{margin-top:12px}
+body.modotaller .leci b{font-size:18px}body.modotaller .leci p{font-size:16px}
 </style>
 
 </head>
@@ -3514,7 +3531,7 @@ body[data-v3leaf="3d"] .v3bar::before{-webkit-backdrop-filter:none!important;bac
     <p class="sptip" id="spTip"></p>
   </div>
   <div class="spauth"><span>Autor y diseño</span><b>Sergio Ruiz Felices</b></div>
-  <span class="spver">v4.2.1</span>
+  <span class="spver">v4.3.0-beta.1</span>
 </div>
 
 <header class="top2" id="top2">
@@ -6895,7 +6912,7 @@ $('#rSunH').onchange=e=>{ R.sunH=e.target.checked; savePrefs(); syncSunHandle();
 syncSunHandle();
 syncRenderUI(); applyScene(); applyQuality(); placeSun();
 resize(); requestAnimationFrame(tick);
-window.APP_VERSION='4.2.1';
+window.APP_VERSION='4.3.0-beta.1';
 
 /* =====================================================================
    PWA: Firebase, inicio de sesión, versión, actualizaciones y avisos
@@ -6929,7 +6946,7 @@ async function loginGate(FB){
 }
 
 function pwaInit(){
-  const APP_VERSION='4.2.1';
+  const APP_VERSION='4.3.0-beta.1';
   const W=window.__pwa={reg:null, latest:null, wantReload:false, installEvt:null};
   const cmpV=(a,b)=>{ const x=String(a).split('.').map(Number), y=String(b).split('.').map(Number); for(let i=0;i<3;i++){ const d=(x[i]||0)-(y[i]||0); if(d) return d; } return 0; };
   $('#mAboutV').textContent='Versión '+APP_VERSION+' · novedades y actualizaciones';
@@ -12644,6 +12661,7 @@ V3.hubs.taller={title:'Taller', sub:()=>S.cfg?.kmActual?nf.format(S.cfg.kmActual
     vRow({i:'list', c:V3C.blue, t:'Mantenimiento', s:'Lo que toca por km y por fecha', badge:nMant?String(nMant):null, fn:()=>v3go('plan')}),
     vRow({i:'wrench', c:V3C.orange, t:'Reparaciones', s:'En curso y terminadas, con fotos', r:A.length?String(A.length):null, fn:()=>v3go('reparaciones')}),
     vRow({i:'book', c:V3C.green, t:'Guías y manuales', s:(S.procs||[]).length?pl((S.procs||[]).length,'guía')+' paso a paso':'Paso a paso', fn:()=>v3go('guias')}),
+    vRow({i:'bulb', c:V3C.yellow, t:'Lecciones aprendidas', s:(()=>{ const L=(S.v2.lecciones||[]).filter(l=>l&&l.titulo), n=L.length, c=L.filter(l=>l.imp!=='consejo').length; return n?pl(n,'lección','lecciones')+(c?' · '+pl(c,'importante'):'')+' · salen solas en las guías':'Lo que no debes repetir, y te avisa a tiempo'; })(), fn:()=>v3go('lecciones')}),
     vRow({i:'history', c:V3C.indigo, t:'Trabajos hechos', s:'Todo lo que se le ha hecho', r:hechos?nf.format(hechos):null, fn:()=>v3go('hechos')}),
     vRow({i:'tyre', c:V3C.gray, t:'Ruedas', s:'Juegos, presiones y desgaste', fn:()=>v3go('ruedas')}),
   ]));
@@ -14278,6 +14296,96 @@ function guiaGaraje(pr, at=0){
     const b=h2(`<button type="button" class="btn2 pri gzgo">${ic('maximize')}Modo garaje: un paso por pantalla, letra grande</button>`); b.onclick=()=>{ uiSfx('tap'); guiaGaraje(pr, typeof at==='number'?at:0); }; g.prepend(b); }catch(e){ console.warn(e); } }; }
 /* en la tarjeta de la avería: botón directo para grabar (y cuántos ruidos lleva) */
 { const _ac=aveCard; aveCard=function(a){ const c=_ac(a); try{ const r=c.querySelector('.vacts'); if(r && a._id){ const n=(a.audios||[]).length; const b=h2(`<button type="button" class="btn2 ghost">${ic('mic')}${n?pl(n,'ruido'):'Ruido'}</button>`); b.onclick=()=>{ uiSfx('tap'); const cur=(S.ave||[]).find(x=>x._id===a._id)||a; (cur.audios||[]).length?aveSheet(cur):ruidoGrabar(cur, ()=>setTimeout(()=>aveSheet((S.ave||[]).find(x=>x._id===a._id)||cur), 300)); }; r.append(b); } }catch{} return c; }; }
+
+/* ====================== LECCIONES APRENDIDAS (4.3) ======================
+   lecciones/{titulo, texto, imp:'critico'|'consejo', claves:'bomba de agua, refrigerante', guias:[procId], creado, origen?}
+   Salen solas arriba de la guía, al empezar la reparación y durante el paso a paso cuando el título de la guía
+   o de la reparación contiene alguna de las palabras clave (o la guía está elegida en la lección). */
+C2.push('lecciones'); S.v2.lecciones=S.v2.lecciones||[]; COLN.lecciones='Lecciones aprendidas';
+IC.bulb=IC.bulb||'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>';
+const LEC_IMP={critico:{t:'Importante', s:'Si se te olvida, rompes algo', c:V3C.red, i:'alert'}, consejo:{t:'Consejo', s:'Te ahorra tiempo o problemas', c:V3C.blue, i:'bulb'}};
+const LEC_EJ=[
+  {titulo:'Bomba de agua: no arrancar nunca sin refrigerante', imp:'critico', claves:'bomba de agua, refrigerante, anticongelante, termostato',
+   texto:'No arranques el motor con el circuito vacío ni con un manguito suelto para echar el agua que queda: la bomba gira en seco y se estropea su retén. Vacía y limpia el circuito con el motor parado y arranca solo con el circuito lleno.'},
+  {titulo:'Filtro de gasoil: llenarlo de gasoil antes de montarlo', imp:'critico', claves:'filtro de gasoil, filtro de combustible, gasoil, combustible',
+   texto:'Llena el filtro nuevo de gasoil limpio antes de montarlo. Si lo montas vacío entra aire en el circuito y al coche le cuesta mucho arrancar.'},
+];
+const lecClaves=l=>String(l?.claves||'').split(/[,;\n]/).map(s=>norm(s).replace(/\s+/g,' ').trim()).filter(s=>s.length>2);
+const lecKey=t=>String(t||'').trim().replace(/^(cambi(ar|o)|sustitu(ir|ción)|desmontar|montar|reparar|revisar|limpiar)\s+(de\s+)?(el\s+|la\s+|los\s+|las\s+)?/i,'').toLowerCase();
+const lecSort=(a,b)=>(a.imp==='critico'?0:1)-(b.imp==='critico'?0:1) || COLL.compare(a.titulo||'',b.titulo||'');
+const lecHit=(l, T, gid)=>(gid && (l.guias||[]).includes(gid)) || lecClaves(l).some(k=>T.includes(k));
+function lecPara(txts, gid){ const T=norm((txts||[]).filter(Boolean).join(' · ')); return (S.v2.lecciones||[]).filter(l=>l && l.titulo && lecHit(l, T, gid)).sort(lecSort); }
+/* en qué guías va a salir (para que se vea al escribirla) */
+const lecDonde=l=>(S.procs||[]).filter(pr=>lecHit(l, norm(pr.titulo||''), pr._id)).map(pr=>pr.titulo||'Guía');
+function lecBox(L, opts={}){ if(!L?.length) return null; const crit=L.some(x=>x.imp==='critico');
+  const d=h2(`<details class="lecbox${crit?' crit':''}"${opts.open===false?'':' open'}><summary>${ic(crit?'alert':'bulb')}<b>${esc(opts.title||'Lo que aprendiste')}</b><em>${L.length}</em>${ic('chevD','pchev')}</summary><div class="lecl"></div></details>`);
+  const l=d.querySelector('.lecl'); for(const x of L){ const k=LEC_IMP[x.imp]||LEC_IMP.consejo;
+    l.append(h2(`<div class="leci${x.imp==='critico'?' crit':''}" style="--c:${k.c}">${ic(k.i)}<div><b>${esc(x.titulo)}</b>${x.texto?`<p>${esc(x.texto)}</p>`:''}</div></div>`)); }
+  if(opts.add){ const b=h2(`<button type="button" class="btn2 sm ghost lecadd">${ic('plus')}Apuntar otra</button>`); b.onclick=()=>{ uiSfx('tap'); opts.add(); }; l.append(b); }
+  return d; }
+function lecSheet(x, opts={}){
+  const L=x?._id?x:{titulo:'', texto:'', imp:'critico', claves:'', guias:[], ...(x||{})}; let imp=L.imp==='consejo'?'consejo':'critico';
+  const G=[...(S.procs||[])].sort((a,b)=>COLL.compare(a.titulo||'',b.titulo||''));
+  const body=h2(`<div class="repnew lecf">
+    <label class="wzlab">Qué no se te puede olvidar</label><input class="inp2" id="lcT" maxlength="120" placeholder="Filtro de gasoil: llenarlo antes de montarlo">
+    <label class="wzlab">Por qué, o qué pasó</label><textarea class="inp2" id="lcX" rows="4" placeholder="Lo monté vacío, entró aire y no había forma de arrancarlo…"></textarea>
+    <label class="wzlab">Cómo de importante</label><div class="vseg lcimp">${Object.entries(LEC_IMP).map(([k,v])=>`<button type="button" data-k="${k}" aria-pressed="${k===imp}">${esc(v.t)}</button>`).join('')}</div><small class="muted2 lcimps"></small>
+    <label class="wzlab">Avísame cuando la guía o la reparación hable de…</label><input class="inp2" id="lcC" placeholder="bomba de agua, refrigerante" autocapitalize="none">
+    <small class="muted2">Palabras separadas por comas. Si alguna sale en el título de una guía o de una reparación, la lección aparece arriba.</small>
+    ${G.length?`<label class="wzlab">O sale siempre en esta guía</label><select class="inp2" id="lcG" data-nosort><option value="">Ninguna en concreto</option>${G.map(p=>`<option value="${esc(p._id)}"${(L.guias||[]).includes(p._id)?' selected':''}>${esc(p.titulo||'Guía')}</option>`).join('')}</select>`:''}
+    <div class="lcwhere"></div></div>`);
+  const $t=body.querySelector('#lcT'), $x=body.querySelector('#lcX'), $c=body.querySelector('#lcC'), $g=body.querySelector('#lcG');
+  $t.value=L.titulo||''; $x.value=L.texto||''; $c.value=L.claves||'';
+  const cur=()=>({titulo:$t.value.trim(), texto:$x.value.trim(), imp, claves:$c.value.trim(), guias:$g?.value?[$g.value]:[]});
+  const where=()=>{ const W=lecDonde(cur()); body.querySelector('.lcwhere').innerHTML=W.length?`<div class="alr ok">${ic('book')}<span>Saldrá en ${W.length===1?'la guía':'las guías'} ${W.slice(0,4).map(t=>'<b>'+esc(t)+'</b>').join(', ')}${W.length>4?` y ${W.length-4} más`:''}, y en las reparaciones que hablen de eso.</span></div>`:`<div class="alr soon">${ic('info')}<span>Ahora mismo no sale en ninguna guía; sí en las reparaciones cuyo título lleve esas palabras.</span></div>`;
+    body.querySelector('.lcimps').textContent=LEC_IMP[imp].s; };
+  body.querySelectorAll('.lcimp button').forEach(b=>b.onclick=()=>{ imp=b.dataset.k; body.querySelectorAll('.lcimp button').forEach(y=>y.setAttribute('aria-pressed', String(y===b))); where(); });
+  $c.oninput=where; if($g) $g.onchange=where; where();
+  const back=()=>{ if(opts.back) setTimeout(opts.back, 250); };
+  const acts=[['Guardar','check',async()=>{ const d=cur(); if(!d.titulo){ $t.focus(); return toast('Escribe qué no se te puede olvidar','err'); }
+      if(!d.claves && !d.guias.length && !(await askConfirm({titulo:'Sin palabras para avisarte', texto:'No has puesto palabras ni guía, así que no saldrá sola en ninguna reparación; solo la verás en «Lecciones aprendidas». ¿Guardarla así?', si:'Guardar así'}))) return;
+      if(!L._id && (S.v2.lecciones||[]).some(l=>norm(l.titulo||'')===norm(d.titulo))){ toast('Ya tienes una lección con ese título'); return; }
+      try{ if(L._id) await v2Upd('lecciones', L, d); else await S.db.collection('lecciones').add({...d, creado:new Date().toISOString(), ...(L.origen?{origen:L.origen}:{})}); uiSfx('save'); closeSheet(); toast(L._id?'Lección guardada':'Lección apuntada: te saldrá cuando toque'); back(); }catch{ toast('No se pudo guardar','err'); } },'pri']];
+  if(L._id) acts.push(['Borrar','trash',async()=>{ if(!(await askConfirm({titulo:'¿Borrar esta lección?', texto:L.titulo, si:'Borrar', peligro:true}))) return; try{ await S.db.collection('lecciones').doc(L._id).delete(); closeSheet(); toast('Lección borrada'); back(); }catch{ toast('No se pudo borrar','err'); } }]);
+  detailSheet(L._id?'Lección aprendida':'Apuntar una lección', L._id?(LEC_IMP[imp].t):'Para no repetir un error', body, acts);
+  if(opts.back){ const cl=[...document.querySelectorAll('#shBox .dacts .btn2')].pop(); if(cl) cl.addEventListener('click', back); }
+  if(!L._id) setTimeout(()=>$t.focus(), 300);
+}
+V3.pages.lecciones={tab:'taller', title:'Lecciones aprendidas', sub:()=>{ const n=(S.v2.lecciones||[]).length; return n?pl(n,'lección','lecciones'):'Lo que no debes repetir'; }, act:['plus','Apuntar una lección',()=>lecSheet(null)], render(w){
+  const A=[...(S.v2.lecciones||[])].filter(l=>l && l.titulo).sort(lecSort);
+  w.append(h2(`<p class="vintro2 lecintro">${ic('bulb')}<span>Lo que aprendes a base de romper cosas. Cada lección sale sola, arriba del todo, en la guía y en la reparación de esa pieza, para que la leas <b>antes</b> de empezar.</span></p>`));
+  { const b=h2(`<section class="vgrp"><button type="button" class="btn2 pri lecnew">${ic('plus')}Apuntar una lección</button></section>`); b.querySelector('button').onclick=()=>{ uiSfx('tap'); lecSheet(null); }; w.append(b); }
+  if(A.length>5){ const s=h2(`<section class="vgrp"><input class="inp2 lecq" type="search" placeholder="Buscar: gasoil, bomba…" autocomplete="off"></section>`); const q=s.querySelector('input'); q.value=UI.lecQ||'';
+    q.oninput=()=>{ UI.lecQ=q.value; const t=norm(q.value.trim()); w.querySelectorAll('.lecrow').forEach(r=>r.hidden=!!t && !r.dataset.q.includes(t)); }; w.append(s); setTimeout(()=>q.oninput(), 0); }
+  for(const k of ['critico','consejo']){ const X=A.filter(l=>(l.imp==='consejo'?'consejo':'critico')===k); if(!X.length) continue; const I=LEC_IMP[k];
+    const g=vGroup(k==='critico'?'Importantes':'Consejos', []), L=g.querySelector('.vlist');
+    for(const l of X){ const W=lecDonde(l); const r=vRow({i:I.i, c:I.c, t:l.titulo, s:[l.texto?String(l.texto).slice(0,90)+(String(l.texto).length>90?'…':''):'', W.length?'Sale en '+pl(W.length,'guía'):(lecClaves(l).length?'Avisa con: '+lecClaves(l).slice(0,3).join(', '):'')].filter(Boolean).join(' · '), fn:()=>lecSheet(l), cls:'lecrow'});
+      r.dataset.q=norm([l.titulo, l.texto, l.claves].join(' ')); L.append(r); }
+    w.append(g); }
+  if(!A.length){ w.append(h2(`<div class="vcalm leccalm">${ic('bulb')}<div><b>Todavía no hay ninguna</b><small>Cuando algo te salga mal por no saberlo, apúntalo aquí: la próxima vez te avisa.</small></div></div>`));
+    const g=vGroup('Las dos que me contaste', [], {foot:'Tócalas para revisarlas antes de guardarlas.'}), L=g.querySelector('.vlist');
+    for(const e of LEC_EJ) L.append(vRow({i:'plus', c:V3C.red, t:e.titulo, s:e.texto.slice(0,80)+'…', fn:()=>lecSheet({...e}), cls:'vadd lecej'}));
+    w.append(g); }
+}};
+/* ---------- dónde salen ---------- */
+{ const _gr=guiaRead; guiaRead=function(pr, at){ _gr(pr, at); try{ const g=document.querySelector('#shBox .gread'); if(!g || g.querySelector('.lecbox')) return;
+    const b=lecBox(lecPara([pr.titulo], pr._id), {title:'Antes de empezar, recuerda'}); if(b) g.prepend(b); }catch(e){ console.warn('lecciones', e); } }; }
+{ const _rs=repStart; repStart=function(pr){ _rs(pr); try{ const g=document.querySelector('#shBox .repnew'); if(!g || g.querySelector('.lecbox') || !pr) return;
+    const b=lecBox(lecPara([pr.titulo], pr._id), {title:'Antes de empezar, recuerda'}); if(b) g.prepend(b); }catch(e){ console.warn('lecciones', e); } }; }
+{ const _rr=repRun; repRun=function(rep){ _rr(rep); try{ const box=document.querySelector('#shBox .reprun'); if(!box || box.querySelector('.lecbox, .lecnote') || !rep) return;
+    const pr=repGuia(rep), Lc=lecPara([rep.titulo, pr?.titulo], rep.guia||pr?._id);
+    const again=()=>{ const r=repList().find(x=>x._id===rep._id); if(r && r.estado==='en_curso') repRun(r); };
+    const nueva=()=>lecSheet({claves:lecKey(pr?.titulo||rep.titulo), guias:rep.guia?[rep.guia]:[], origen:rep._id}, {back:again});
+    const b=lecBox(Lc, {title:'Lo que aprendiste la otra vez', open:Lc.some(x=>x.imp==='critico') && !(rep.hechos||[]).length, add:nueva});
+    if(b) (box.querySelector('.mtbtn')||box.querySelector('.rphead')).before(b);
+    const n=h2(`<button type="button" class="btn2 ghost sm lecnote">${ic('bulb')}¿Algo que no debas olvidar la próxima vez? Apúntalo</button>`); n.onclick=()=>{ uiSfx('tap'); nueva(); };
+    (box.querySelector('.rpnotes')||box.lastElementChild).after(n); }catch(e){ console.warn('lecciones', e); } }; }
+/* al terminar: una lección en el mismo formulario (opcional) */
+{ const _rf=repFinish; repFinish=function(rep){ _rf(rep); try{ const g=document.querySelector('#shBox .repnew'); if(!g || g.querySelector('#rfLec')) return;
+    g.append(h2(`<div class="lecfin"><label class="wzlab">${ic('bulb')}¿Algo que no debas olvidar la próxima vez? (opcional)</label><textarea class="inp2" id="rfLec" rows="2" placeholder="Llenar el filtro de gasoil antes de montarlo…"></textarea><small class="muted2">Se guarda en «Lecciones aprendidas» y te saldrá en la guía y en la reparación de esto.</small></div>`));
+    const ok=document.querySelector('#shBox .dacts .btn2.pri'); const ta=g.querySelector('#rfLec');
+    ok?.addEventListener('click', ()=>{ const t=ta.value.trim(); if(!t) return; const pr=repGuia(rep); const tit=t.split(/(?<=[.!?])\s|\n/)[0].slice(0,120);
+      S.db.collection('lecciones').add({titulo:tit, texto:t===tit?'':t, imp:'critico', claves:lecKey(pr?.titulo||rep.titulo), guias:rep.guia?[rep.guia]:[], creado:new Date().toISOString(), origen:rep._id}).then(()=>toast('Lección apuntada en «Lecciones aprendidas»')).catch(()=>toast('No se pudo guardar la lección','err')); }, {once:true}); }catch(e){ console.warn('lecciones', e); } }; }
 
 
 connectDb();
